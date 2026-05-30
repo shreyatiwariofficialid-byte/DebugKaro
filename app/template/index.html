@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Debugging Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-10">
+
+    <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow">
+
+        <h1 class="text-3xl font-bold mb-6">
+            AI Debugging Assistant
+        </h1>
+        <p class="text-sm text-gray-500 mb-4">
+            AI will analyze errors, optimize code, and suggest performance improvements.
+        </p>
+        <div id="loading" class="hidden mt-4 text-blue-600">
+            AI is analyzing your code...
+        </div>
+        <form action="/debug" method="post">
+
+            <select name="language" class="w-full p-3 border rounded mb-4" required placeholder="Programming Language">
+                <option value="">Select any Language</option>
+
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="TypeScript">TypeScript</option>
+                <option value="C++">C++</option>
+                <option value="C">C</option>
+                <option value="C#">C#</option>
+                <option value="Go">Go</option>
+                <option value="Rust">Rust</option>
+                <option value="PHP">PHP</option>
+                <option value="SQL">SQL</option>
+                <option value="React">React</option>
+                <option value="Spring Boot">Spring Boot</option>
+            </select>
+
+            <textarea name="error" placeholder="Paste your error here..."
+                class="w-full p-3 border rounded mb-4 h-40 font-mono"></textarea>
+
+            <textarea name="code" placeholder="Paste Code (Optional)"
+                class="w-full p-3 border rounded mb-4 h-40"></textarea>
+
+            <button type="submit" class="bg-black text-white px-6 py-3 rounded">
+                Analyze Error
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="mt-8 p-6 bg-gray-50 rounded border">
+
+            <h2 class="text-2xl font-semibold mb-4">
+                AI Analysis
+            </h2>
+
+            <!-- <pre class="whitespace-pre-wrap">{{ result }}</pre> -->
+             <div class="prose max-w-none">
+                {{ result | safe }}
+             </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <script>
+        function showLoading() {
+            document.getElementById("loading").classList.remove("hidden");
+        }
+    </script>
+</body>
+
+</html>
