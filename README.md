@@ -2,7 +2,7 @@
 
 An AI-powered debugging assistant built with **Python, FastAPI, and Gemini AI** that helps developers quickly understand errors, identify root causes, receive optimized solutions, and improve code quality.
 
----
+----
 
 ## 📌 Overview
 
